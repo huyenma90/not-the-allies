@@ -30,6 +30,9 @@ test('it knocks down the man it rolls over, and bursts when it dies: bad for tho
   const s = field(), a = man(s, X, 0), m = beast(s, 'urchin', X + 8); m.target = null; run(s, 3, () => a.hp === 100); assert.ok(a.hp < 100, 'rolled over');
   const q = field(), by = man(q, X + 3, 0), far = man(q, X + 12, 0), up = beast(q, 'urchin', X), weak = beast(q, 'drowned', X, 2.5); q.step(DT); q.events.length = 0; const h = weak.hp; q.kill(up); assert.ok(by.hp < 80, `${by.hp}`); assert.equal(far.hp, 100); assert.ok(weak.dead || weak.hp < h); assert.ok(q.events.some((e) => e.t === 'spines'));
 });
+test('it finishes its jump over the sandbags before it bites, and does not hang in the air meanwhile', () => {
+  for (const k of ['urchin', 'hound']) for (const x of [-2, -3.5]) { const s = field(); for (let z = -8; z <= 8; z += 4) s._put('bags', X, z, Math.PI / 2, 1); s._restruct(); const a = man(s, X + x, 0), m = beast(s, k, X + 9); let up = 0, hops = 0, was = false; a.hp = a.max = 1e5; run(s, 8, () => { if (m.hopY > 0.05 && m.atk > 0) up++; const h = m.hop > 0; if (h && !was) hops++; was = h; }); assert.equal(up, 0, `${k} bit in the air for ${up} steps`); assert.ok(a.hp < 1e5, `${k} reached him`); assert.ok(hops <= 2, `${k} jumped ${hops} times`); }
+});
 test('a trench keeps most of the spines out', () => { const s = field(), w = s._put('trench', X, 0, Math.PI / 2, 1); s._restruct(); const p = s.posts.find((q) => q.s === w), a = man(s, p.x, p.z), b = man(s, p.x + 4.4, p.z), m = beast(s, 'urchin', p.x + 2.2, p.z); a.post = p; p.man = a; a.at = true; m.stuck = 9; s.step(DT); a.at = true; a.hp = b.hp = 100; s.kill(m); assert.ok(w && 100 - a.hp < (100 - b.hp) * 0.7, `${100 - a.hp} in the trench, ${100 - b.hp} outside`); });
 
 test('the eel charges where everybody sees it, then its bolt goes from man to man', () => {

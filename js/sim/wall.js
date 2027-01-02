@@ -94,6 +94,7 @@ export function meet(sim, m, D, sp, reach, dt) {
   const G = m.gate; if (G) { G.t += dt; const p = G.P[G.i], x = p[0] - m.x, z = p[1] - m.z, l = Math.hypot(x, z); if (l < 0.55) { if (++G.i > 1) m.gate = null; } else if (reach || G.t > 12) m.gate = null; else { D[0] = x / l; D[1] = z / l; return 1; } }
   const w = pieceAt(sim.map, m.x, m.z); if (!w) return 1; const a = across(w, m.x, m.z), side = a < 0 ? -1 : 1, d = Math.abs(a), into = -(D[0] * w.c - D[1] * w.s) * side, k = wayOver(m.def); if (d > NOTICE) return 1;
   if (k === 'tread') return d < m.r + 0.4 ? 0.75 : 1; if (into < 0.2 || sp < 0.2) return 1;
+  const T = m.target; if (T && Math.hypot(T.x - m.x, T.z - m.z) < 14 && across(w, T.x, T.z) * side > 0 && pieceAt(sim.map, T.x, T.z)) return 1; // what it is after stands on this side, close to the wall: over there it would only have to come back
   if (!(d < 1.6 && k === 'leap')) { const g = round(sim, m, w, a, (k === 'step' ? 9 : k === 'leap' ? 3 : 4.5 + 4.5 * m.shade) * (m.queue > 1.2 ? 1.8 : 1)); if (g) { m.gate = g; m.queue = 0; return 1; } }
   const from = FROM[k](m.def); if (d > from + 0.12 || reach) { if (d > from + 1) m.queue = 0; return 1; }
   const b = along(w, m.x, m.z), z = m.z; for (const o of sim.vaults) if (o.vault && (o.vault.p < 0.72 || o.vault.side !== side) && Math.abs(o.z - z) < (o.r + m.r) * 0.95 + 0.1 && Math.abs(o.x - m.x) < 6) { m.queue = (m.queue || 0) + dt; return 0.25; } // somebody is climbing here: it waits for its turn

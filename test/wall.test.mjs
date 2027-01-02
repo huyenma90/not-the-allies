@@ -25,6 +25,12 @@ test('a crowd in front of it comes over and round, and nobody is left behind', (
 test('the hound clears it in one leap, the giants do not even notice it', () => {
   const sim = field(), [h] = walk(sim, [put(sim, 'hound', -4, 20)]); assert.ok(h.high > WALL.top, `${h.high}`); for (const k of ['leviathan', 'matron', 'hermit', 'kraken', 'worm']) assert.equal(wayOver(MONSTERS[k]), 'tread', k);
 });
+test('one that jumps over after a man at the foot of the wall stays on his side of it', () => {
+  for (const [k, dz] of [['urchin', -6], ['urchin', 6], ['hound', -6]]) {
+    const sim = field(), w = lineOf(sim.map).W.reduce((a, o) => (Math.abs(o.z - 36) < Math.abs(a.z - 36) ? o : a)), at = (p) => w.x + p * w.c, man = sim._soldier('rifle', at(-1.1), w.z + dz); man.hp = man.max = 1e5; man.arm.mag = man.arm.mags = 0; const x = man.x, z = man.z, m = put(sim, k, at(3.5), w.z); let n = 0, was = false;
+    for (let t = 0; t < 9; t += DT) { man.x = x; man.z = z; sim.step(DT); sim.events.length = 0; if (m.vault && !was) n++; was = !!m.vault; } assert.ok(n <= 1, `${k} crossed it ${n} times`); assert.ok(man.hp < 1e5, `${k} never reached him`);
+  }
+});
 test('a stunned one hangs on the wall, a dead one is no longer on its way', () => {
   const sim = field(), m = put(sim, 'drowned', -7, 20); for (let i = 0; i < 200 && !(m.vault?.p > 0.4); i++) sim.step(DT); assert.ok(m.vault); const p = m.vault.p; m.numb = 0.5; for (let i = 0; i < 8; i++) sim.step(DT); assert.equal(m.vault.p, p); sim.kill(m); const x = m.x; for (let i = 0; i < 20; i++) sim.step(DT); assert.equal(m.x, x);
 });
