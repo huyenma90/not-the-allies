@@ -1,5 +1,5 @@
 # Áo trắng, con đi tìm thương binh
-- Áo trắng xuất hiện từ đêm 14, khi trạm cứu thương và cứu thương đã thành thói quen. Nó yếu (190 máu). Nó chạy tới lính đang nằm chờ cứu, quỳ xuống sau gáy và tiêm.
+- Áo trắng xuất hiện từ đêm 13, khi trạm cứu thương và cứu thương đã thành thói quen. Nó yếu (190 máu). Nó chạy tới lính đang nằm chờ cứu, quỳ xuống sau gáy và tiêm.
 - Mũi kim vào sau 1,1 giây, thương binh đứng dậy sau gần 3,5 giây. Trong lúc đó bụng nó phát sáng và lính hô lên, nên người chơi có thời gian nhìn thấy và bắn. Giết nó giữa chừng thì thương binh vẫn còn sống và được cứu như thường.
 - Tiêm xong thì người lính được tính là đã mất, và một Kẻ chết đuối đứng dậy ngay tại chỗ.
 - Thứ tự nó chọn mục tiêu, theo ý Chip: thương binh nằm ngoài trong vòng 90 m, rồi trạm cứu thương đang có người nằm trong vòng 45 m (nó phá trạm để tới chỗ họ), rồi lính gần nhất trong vòng 60 m. Nó không nhắm vào công sự, xe hay sở chỉ huy, và bỏ qua lính nấp kín trong lô cốt. Công sự nào chắn đường thì nó vẫn phá như các con khác.

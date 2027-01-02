@@ -24,13 +24,13 @@ function lame({ F, H }) {
   for (let f = 0; f < n; f++) { const g = f + n / 2, a = Math.floor(g), u = g - a, A = F[a % n], B = F[(a + 1) % n], late = A.map((p, i) => p.map((x, k) => x + (B[i][k] - x) * u)), legs = F[f].filter((p) => p[1] < H / 2); sum += legs.reduce((s, p) => s + near(late, p), 0) / legs.length; } return sum / n / H;
 }
 
-const WALK = { drowned: 'walk', husk: 'walk', stalker: 'run', crawler: 'walk', ripper: 'walk', bloater: 'walk', brute: 'walk', mantis: 'walk', goonch: 'walk', hound: 'walk', howler: 'walk', coat: 'walk', butcher: 'walk', matron: 'walk', leviathan: 'walk', ray: 'fly' }, DRAGS = new Set(['crawler', 'leviathan', 'ray']); // on its belly, with long feelers behind it, in the air
+const WALK = { drowned: 'walk', husk: 'walk', stalker: 'run', ripper: 'walk', bloater: 'walk', brute: 'walk', mantis: 'walk', goonch: 'walk', hound: 'walk', coat: 'walk', butcher: 'walk', matron: 'walk', leviathan: 'walk', ray: 'fly' }, DRAGS = new Set(['leviathan', 'ray']); // with long feelers behind it, in the air
 for (const [id, clip] of Object.entries(WALK)) test(`the ${id} walks the way it looks`, () => {
   const f = frames(id, clip), a = turned(f); assert.ok(Math.abs(a) <= 15, `its body is turned ${a} degrees aside`); if (DRAGS.has(id)) return; const b = carried(f); assert.ok(Math.abs(b) < 12, `its feet go ${b.toFixed(0)} degrees aside`);
 });
 
 // A run cut out of a longer recording must be one straight run: the drowned once began to turn a corner in the middle of it, with knees together and a foot pointing aside.
-for (const [id, clip] of [['drowned', 'walk'], ['drowned', 'run'], ['husk', 'walk'], ['husk', 'run'], ['stalker', 'run'], ['brute', 'walk'], ['brute', 'run'], ['howler', 'walk'], ['coat', 'walk']]) test(`the ${id} puts both legs forward alike in its ${clip}`, () => {
+for (const [id, clip] of [['drowned', 'walk'], ['drowned', 'run'], ['husk', 'walk'], ['husk', 'run'], ['stalker', 'run'], ['brute', 'walk'], ['brute', 'run'], ['coat', 'walk']]) test(`the ${id} puts both legs forward alike in its ${clip}`, () => {
   const f = frames(id, clip), k = lame(f), b = carried(f); assert.ok(k < 0.05, `left and right are ${(k * 100).toFixed(1)}% of its height apart`); assert.ok(Math.abs(b) < 12, `its feet go ${b.toFixed(0)} degrees aside`);
 });
 

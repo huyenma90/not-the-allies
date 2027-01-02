@@ -33,8 +33,8 @@ test('it breaks wire and walks on, and turns slowly enough to be taken in the fl
   const s = field(), h = big(s, X, 0, 0); s.step(0.05); let t = 0; while (Math.abs(h.yaw + Math.PI / 2) > 0.3 && t < 20) { s.step(0.05); t += 0.05; } assert.ok(t > 1.2 && t < 9, `${t} s to turn round`);
 });
 test('one that has only just come out of the water, or stands stunned, troubles nobody', () => { const s = field(), h = spawnMonster(s, 'hermit', 20, 0), m = spawnMonster(s, 'drowned', 24, 0); m.out = true; h.numb = 3; for (let i = 0; i < 40; i++) s.step(0.05); h.out = true; for (let i = 0; i < 40; i++) s.step(0.05); assert.ok(!h.dead); });
-test('it comes from night eighteen, and each time something else stays away', () => {
-  assert.ok(NIGHTS.slice(0, 17).every((n) => !n.w.some((w) => w[0] === 'hermit'))); assert.ok(NIGHTS[17].w.some((w) => w[0] === 'hermit')); assert.ok(NIGHTS[17].new.includes('hermit')); assert.ok(MONSTERS.hermit.shell && SHELL.keep < 1);
+test('it comes from night seventeen, and each time something else stays away', () => {
+  assert.ok(NIGHTS.slice(0, 16).every((n) => !n.w.some((w) => w[0] === 'hermit'))); assert.ok(NIGHTS[16].w.some((w) => w[0] === 'hermit')); assert.ok(NIGHTS[16].new.includes('hermit')); assert.ok(MONSTERS.hermit.shell && SHELL.keep < 1);
 });
 
 /** The model as it stands in the file, in every level of detail. */

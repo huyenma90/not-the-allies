@@ -26,12 +26,12 @@ test('smoke hides him', () => { const sim = quiet(), m = fallen(sim, X, 0), c = 
 test('two of them do not kneel over the same man', () => { const sim = quiet(); fallen(sim, X, -4); const L = [coatAt(sim, X + 9, -4), coatAt(sim, X + 10, -3)]; run(sim, 4); assert.ok(L.filter((c) => c.dose >= 0 || c.sick).length <= 1); });
 test('one that is shot leaves the man to the next', () => { const sim = quiet(), m = fallen(sim, X, 0), a = coatAt(sim, X + 3, 0); let t = 0; while (a.dose < 1 && t++ < 2000) sim.step(DT); sim.kill(a); coatAt(sim, X + 8, 0); run(sim, 12); assert.ok(m.turned); });
 test('its belly is good for two men, and the third is left alone', () => { const sim = quiet(), L = [-6, 0, 6].map((z) => fallen(sim, X, z)); coatAt(sim, X + 5, -6); run(sim, 45); assert.equal(L.filter((m) => m.turned).length, NEEDLE.fill); assert.equal(sim.wounded.length, 3 - NEEDLE.fill); });
-test('it comes from the fourteenth night on, and the clip keeps the times of the simulation', () => {
-  NIGHTS.forEach((n, i) => assert.equal(n.w.some((w) => w[0] === 'coat'), i >= 13, `night ${i + 1}`)); assert.ok(NIGHTS[13].new.includes('coat'));
+test('it comes from the thirteenth night on, and the clip keeps the times of the simulation', () => {
+  NIGHTS.forEach((n, i) => assert.equal(n.w.some((w) => w[0] === 'coat'), i >= 12, `night ${i + 1}`)); assert.ok(NIGHTS[12].new.includes('coat'));
   const b = readFileSync(new URL('../assets/models/coat.bin', import.meta.url)), c = JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0))).clips.inject; assert.ok(Math.abs(c.frames / c.fps - NEEDLE.time) < 0.12);
 });
 test('they come in numbers, and from every side', () => {
-  for (const [i, q] of NIGHTS.entries()) { const L = q.w.filter((w) => w[0] === 'coat'); if (i < 13) continue; const n = L.reduce((a, w) => a + w[1], 0); assert.ok(n >= 18 && n <= 36, `night ${i + 1}: ${n}`); assert.deepEqual(L.map((w) => w[4]).sort(), ['c', 'n', 's'], `night ${i + 1}`); }
+  for (const [i, q] of NIGHTS.entries()) { const L = q.w.filter((w) => w[0] === 'coat'); if (i < 12) continue; const n = L.reduce((a, w) => a + w[1], 0); assert.ok(n >= 18 && n <= 36, `night ${i + 1}: ${n}`); assert.deepEqual(L.map((w) => w[4]).sort(), ['c', 'n', 's'], `night ${i + 1}`); }
 });
 test('a man who falls at the sea wall lies on his own side of it, and there it kneels', () => {
   const sim = quiet(), W = sim.map.walls.filter((_, i) => i % 5 === 2); let n = 0; assert.ok(W.length > 5);

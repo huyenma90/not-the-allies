@@ -1,4 +1,5 @@
 # Bốn chủng quái mới sau đêm 20
+- **Lịch đã đổi** (`lich-quai-som-mot-dem.md`): nay Cầu gai ra từ đêm 7, Lươn điện đêm 20, Sứa mây đêm 21, Núi xác đêm 22, đêm 23 có đủ cả bốn. Số đêm ghi bên dưới là của lịch lúc mới làm.
 - Trước đây từ đêm 21 game chỉ lặp lại các đêm 16 đến 20 với quân số đông dần. Giờ có bốn chủng chưa từng gặp: mỗi đêm 21, 22, 23, 24 ra một chủng, đêm 25 có đủ cả bốn. Từ đêm 26, năm đêm đó lặp lại và đông dần với tốc độ như cũ.
 - Hai mươi đêm đầu không đổi. Các chủng mới không có trong đêm 20 vì người chơi chưa gặp chúng.
 - Cớ trong truyện: bom của Đồng Minh làm vỡ những bồn nuôi dưới đáy biển, huyết thanh tràn ra, thứ gì ngâm trong đó cũng lớn lên. Vì vậy chúng không có tên trong bản danh sách của Berlin.

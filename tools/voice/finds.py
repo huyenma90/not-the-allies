@@ -1,4 +1,4 @@
-# python finds.py vi|en [takes] [find]   Reads the finds of the commander's file (js/clues.js) aloud. Takes go to finds/<lang>/.
+# python finds.py vi|en [takes] [find,find:part]   Reads the finds of the commander's file (js/clues.js) aloud. Takes go to finds/<lang>/. hull:0 is one line of a find: finds_line.py puts it in.
 # Run it in a scratch folder outside the game, with the same installs as narrate.py. Afterwards: python -I finds_pack.py finds/<lang>/pick <game>/assets/voice/finds <lang>
 # File names: <find>-<part>-<take>.wav, and report-0-<take>.wav, the call with which every report begins. Parts: t = what it is and where it was found, h = the heading, 0, 1, 2… = the lines, f = the foot, n = what the commander writes beside it.
 import sys, json, subprocess, os, re, soundfile as sf, numpy as np
@@ -21,9 +21,9 @@ def said(t):
     """The words as they are spoken, where the page writes them another way."""
     t = re.sub('[“”]', '', t)
     if L == 'vi':
-        for a, b in {'“Nr. 10. 1 Stück.” ': '', 'Nr. 10. 1 Stück. ': '', 'BERLIN.': 'Béc-lin.', 'Berlin': 'Béc-lin', 'Anselm Vogt': 'An-xem Phốc', 'Vogt': 'Phốc', 'Weber': 'Vê-bơ', 'gen của': 'gien của', 'Mathilde Auvray': 'Ma-tin Ô-vrê', 'Auvray': 'Ô-vrê', 'Leviathan': 'Lê-vi-a-than'}.items(): t = t.replace(a, b)
+        for a, b in {'Nr. 9. 1 Stück. ': '', 'BERLIN.': 'Béc-lin.', 'Berlin': 'Béc-lin', 'Anselm Vogt': 'An-xem Phốc', 'Vogt': 'Phốc', 'Weber': 'Vê-bơ', 'gen của': 'gien của', 'Mathilde Auvray': 'Ma-tin Ô-vrê', 'Auvray': 'Ô-vrê', 'Leviathan': 'Lê-vi-a-than'}.items(): t = t.replace(a, b)
         t = re.sub(r'\b19(\d\d)\b', lambda m: 'một nghìn chín trăm ' + vi(m[1]).replace('mươi bốn', 'mươi tư'), t); t = re.sub(r'\b(\d\d)/(\d)(\d)\b', lambda m: f'Tháng {vi(m[1])}, năm {vi(m[2])} {"tư" if m[3] == "4" else vi(m[3])}', t); t = re.sub(r'\b(\d\d):(\d\d)\b', lambda m: f'{vi(m[1])} giờ {vi(m[2])} phút'.capitalize(), t); t = re.sub(r'^(\d)\. ', lambda m: f'Điều {vi(m[1])}. ', t); return re.sub(r'\d+', lambda m: vi(m[0]), t)
-    for a, b in {'Nr. 10. 1 Stück. ': '', 'Weber': 'Vayber', 'BERLIN.': 'Berlin.', '2 June.': 'The second of June.', '212': 'two hundred and twelve', 'Batch 21': 'Batch twenty-one', 'Rows 16 to 20': 'Rows sixteen to twenty', 'Number 10': 'Number ten'}.items(): t = t.replace(a, b)
+    for a, b in {'Nr. 9. 1 Stück. ': '', 'Weber': 'Vayber', 'BERLIN.': 'Berlin.', '2 June.': 'The second of June.', '212': 'two hundred and twelve', 'Batch 21': 'Batch twenty-one', 'Rows 16 to 20': 'Rows sixteen to twenty', 'Number 9': 'Number nine'}.items(): t = t.replace(a, b)
     t = re.sub(r'\b19(\d\d)\b', lambda m: 'nineteen ' + en(m[1]), t); t = t.replace(', 79,', ', seventy-nine,').replace('25 June', 'The twenty-fifth of June,'); t = re.sub(r'\b(\d\d)/(\d\d)\b', lambda m: f'{MON[int(m[1])]}, forty-{ {"43": "three", "44": "four"}[m[2]] }', t); t = re.sub(r'\b(\d\d):(\d\d)\b', lambda m: f'{en(m[1])} {en(m[2])}'.capitalize(), t); return re.sub(r'^(\d)\. ', lambda m: ['', 'One', 'Two', 'Three', 'Four'][int(m[1])] + '. ', t)
 def parts(t):
     """A sentence at a time, with a short silence after each."""
@@ -33,8 +33,8 @@ def parts(t):
     return [s.strip() for s in out]
 jobs = [['report', 0, ('Báo cáo thiếu úy!', 'Reporting, sir!')[x]]]
 for c in C:
-    if only and c['id'] not in only: continue
-    add = lambda k, t: jobs.append((c['id'], k, said(t)))
+    if only and not any(o.split(':')[0] == c['id'] for o in only): continue
+    add = lambda k, t: jobs.append((c['id'], k, said(t))) if not only or c['id'] in only or f"{c['id']}:{k}" in only else None
     add('t', c['title'][x] + '. ' + c['from'][x])
     if not c.get('voice'):
         if c.get('head'): add('h', c['head'][x])

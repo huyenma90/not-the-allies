@@ -5,10 +5,8 @@ const CUTS = { // the bones a piece starts at; what is left over is the hips. '=
   drowned: ['spine_012', 'neck_061', 'L_arm_015', 'R_arm_039', 'L_leg_02', 'R_leg_07'],
   husk: ['Bone003_54', 'Bone004_4', 'Bone010L_26', 'Bone010R_50', 'Bone012L_60', 'Bone012R_65'],
   stalker: ['Spine02_08', 'Neck_010', 'UpperArm_L_012', 'UpperArm_R_026', 'UpperLeg_L_040', 'UpperLeg_R_043', 'Foot_L_05=5', 'Foot_R_046=6'],
-  crawler: ['Spine1_03', 'Neck_04', 'LeftArm_08', 'RightArm_024', 'RightUpLeg_039'],
   ripper: ['Spine1_03', 'Neck_05', 'LeftArm_09', 'RightArm_017', 'LeftUpLeg_024', 'RightUpLeg_00'],
   hound: ['chest_014', 'neck_054', 'L_arm_028', 'R_arm_041', 'L_leg_02', 'R_leg_07', 'L_frontarm_016', 'R_frontarm_022'],
-  howler: ['CATRigSpine2_011', 'CATRigHub002_015', 'CATRigLArm1_030', 'CATRigRArm1_049', 'CATRigLLeg1_02', 'CATRigRLeg1_06', 'CATRigLArmCollarbone_029=1', 'CATRigRArmCollarbone_048=1'],
   mantis: ['Torso_43', 'Neck_10', 'Bicepl_13', 'Bicepr_23', 'Thighl_58', 'Thighr_70', 'AbdomenBase_47', 'wingbase1l_33', 'wingbase1r_39'],
 };
 const rigs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = [];

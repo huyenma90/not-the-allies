@@ -35,7 +35,7 @@ test('an anti-tank gun picks out a big creature in poor light far beyond a rifle
 /** Inside the outline of a house, by how much. */
 const within = (sim, m) => { let w = 0; for (const b of sim.map.blocks) { const dx = m.x - b.x, dz = m.z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw), lx = dx * c - dz * s, lz = dx * s + dz * c; w = Math.max(w, Math.min(b.hw - Math.abs(lx), b.hd - Math.abs(lz))); } return w; };
 test('creatures of every size walk round the houses, not into them', () => {
-  for (const k of ['drowned', 'crawler', 'brute', 'matron']) {
+  for (const k of ['drowned', 'hound', 'brute', 'matron']) {
     const sim = quiet(7); assert.ok(sim.map.blocks[0].hw > 1, 'houses have an outline'); let deep = 0, still = 0, n = 0; for (let i = 0; i < 9; i++) { const m = spawnMonster(sim, k, -14, -52 + i * 12); m.rise = -1; m.out = true; m.hp = m.max = 1e7; }
     const at = new Map(); run(sim, 60, () => { if (sim.tick % 20) return; for (const m of sim.monsters) { if (m.under || m.dead) continue; n++; deep = Math.max(deep, within(sim, m)); const q = at.get(m); if (q && m.anim === 'move' && Math.hypot(m.x - q[0], m.z - q[1]) < 0.1) still++; at.set(m, [m.x, m.z]); } }); assert.ok(deep < 0.25, `${k} was ${deep.toFixed(2)} m inside a wall`); assert.ok(still < n * 0.03, `${k} walked on the spot ${still} of ${n}`);
   }

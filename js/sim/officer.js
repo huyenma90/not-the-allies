@@ -114,7 +114,7 @@ function grenade(sim, o, S) {
 }
 export function throwIt(sim, o) { const { k, x, z } = o.toss, R = sim.R; o.toss = null; if (k === 'smoke') o.smoke = 0; else o.bang = 0; sim.shells.push({ k, x0: o.x + Math.sin(o.yaw) * 0.4, z0: o.z + Math.cos(o.yaw) * 0.4, y0: o.y + 1.7, x: x + R.range(-0.7, 0.7), z: z + R.range(-0.7, 0.7), t: 0, T: 0.6 + Math.hypot(x - o.x, z - o.z) / 28, dmg: 0, blast: 0, crater: 0, h: 2.6, by: o, side: 0 }); }
 /** Light and noise: everything near stands still for a moment and forgets what it was about to do. The largest do not notice. */
-export function stunAt(sim, x, z) { let n = 0; sim.mb.each(x, z, STUN.r, (q) => { if (q.dead || q.under || q.def.boss || q.def.burrow || Math.hypot(q.x - x, q.z - z) > STUN.r) return; q.numb = STUN.last; q.atk = 0; q.howling = 0; q.pain = 1; q.hits = (q.hits || 0) + 1; q.kx = q.x - x; q.kz = q.z - z; n++; }); return n; }
+export function stunAt(sim, x, z) { let n = 0; sim.mb.each(x, z, STUN.r, (q) => { if (q.dead || q.under || q.def.boss || q.def.burrow || Math.hypot(q.x - x, q.z - z) > STUN.r) return; q.numb = STUN.last; q.atk = 0; q.pain = 1; q.hits = (q.hits || 0) + 1; q.kx = q.x - x; q.kz = q.z - z; n++; }); return n; }
 
 /** A few times a second he looks about him and makes up his mind. */
 function ponder(sim, o) {

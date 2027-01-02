@@ -93,10 +93,9 @@ Khi trời sáng, quái ngừng lên bờ nhưng những con còn sống vẫn t
 Quân số tối đa tăng từ 36 lên 64, mỗi lần nâng cấp sở chỉ huy thêm 32. Lính súng trường còn 25 vàng (trước là 40), tiểu liên 40 (60), xạ thủ súng máy 70 (110), công binh 35 (55), tổ súng cối 110 (170). Đổi lại mọi quái cần thêm 40% sát thương để hạ, riêng trùm thêm 15%.
 
 ## 20. Chiến dịch 20 đêm
-- Chiến dịch dài 20 đêm thay vì 10. Mười sáu đêm có quái mới hoặc thời tiết mới, bốn đêm còn lại trộn những loại nguy hiểm nhất. Leviathan xuất hiện ở đêm 10, và quay lại hai con cùng Nhện mẹ ở đêm 20.
-- **Năm loại quái mới:** chó biển (đêm 5, chạy rất nhanh, nhảy qua bao cát và kẽm gai), kẻ gào thét (đêm 8, tiếng gào làm lính ôm tai đứng yên và tắt đèn vài giây), cá đuối bay (đêm 11, lượn vòng trên trời và phun mật xuống), kẻ phá công sự (đêm 13, bỏ qua lính để đập công sự), nhện mẹ (đêm 15, trùm, liên tục đẻ quái nhỏ).
+- Chiến dịch dài 20 đêm thay vì 10. Phần lớn các đêm có quái mới, những đêm còn lại trộn những loại nguy hiểm nhất. Leviathan xuất hiện ở đêm 9 (trước là đêm 10, xem `decisions/lich-quai-som-mot-dem.md`), và quay lại hai con cùng Nhện mẹ ở đêm 20.
+- **Năm loại quái mới** (số đêm là của lịch hiện nay)**:** chó biển (đêm 4, chạy rất nhanh, nhảy qua bao cát và kẽm gai), kẻ gào thét (đã bỏ khỏi game), cá đuối bay (đêm 10, lượn vòng trên trời và phun mật xuống), kẻ phá công sự (đêm 12, bỏ qua lính để đập công sự), nhện mẹ (đêm 14, trùm, liên tục đẻ quái nhỏ).
 - **Nâng cấp:** 16 mục mới và 9 mục cũ có thêm cấp. Mua hết cần khoảng 125 chiến công, nhiều hơn số kiếm được trong 20 đêm, nên người chơi phải chọn.
-- Tiếng gào không phát ra âm thanh, vì đêm trong game chỉ có tiếng sóng, súng đạn và tiếng lính. Người chơi thấy nó qua vòng sóng trên mặt đất, đèn tắt và lính kêu lên.
 - *Đã cân nhắc:* chỉ kéo dài lịch cũ bằng cách tăng số lượng. Bỏ, vì đêm 11 tới 20 sẽ không có gì mới để đối phó.
 
 - **Độ khó:** cố ý để rất khó nhưng không bất khả thi. Máu và sức đánh của quái tăng dần tới khoảng 5,5 lần ở đêm 20, số lượng từ 340 con ở đêm đầu lên hơn 3000 con. Một chương trình chơi thử đơn giản vẫn thắng được phần lớn các đêm và thua ở một vài đêm khó nhất.
@@ -104,7 +103,7 @@ Quân số tối đa tăng từ 36 lên 64, mỗi lần nâng cấp sở chỉ h
 ## 21. Lính bắn tỉa và tháp phòng không
 - **Lính bắn tỉa:** súng Kar98k có ống ngắm, tầm 150 mét, một phát 250 sát thương, bắn chậm. Tự tìm tháp canh hoặc mép vách dốc ở tiền tuyến để đứng, và ngắm con nguy hiểm trước, xem `docs/decisions/linh-ban-tia-ra-tien-tuyen.md`.
 - **Tháp phòng không:** bệ bê tông đặt pháo Flak 38 bốn nòng, ba người điều khiển. Ưu tiên quái bay, đạn nổ trên không làm bị thương cả con bên cạnh. Trời trống thì bắn quái dưới đất.
-- Cá đuối bay ở ngoài tầm với của phần lớn súng cá nhân, nên từ đêm 11 tháp phòng không thật sự cần thiết.
+- Cá đuối bay ở ngoài tầm với của phần lớn súng cá nhân, nên từ đêm 10 tháp phòng không thật sự cần thiết.
 
 ## 22. Tinh thần đồng đội
 - Mỗi lính biết có bao nhiêu người đứng trong vòng 9 mét. Từ bốn người trở lên là vững nhất: sợ ít hơn một nửa so với khi ở một mình, bình tĩnh lại nhanh gấp đôi, và chịu được nhiều quái vây quanh hơn trước khi rút.
@@ -507,7 +506,7 @@ Nâng cấp "Lựu đạn cán dài" cho mỗi lính súng trường và mỗi x
 - Bảy lệnh. Bốn lệnh về chỗ đứng: tập hợp, giữ vị trí, rút lui, tiến lên. Ba lệnh về cách bắn: bắn tập trung, bắn tự do, chờ tới gần. Mỗi lúc có thể có một lệnh chỗ đứng cùng một lệnh cách bắn.
 - Sĩ quan tự ra lệnh theo tình hình. Bạn chọn sĩ quan và bấm nút thì lệnh của bạn thay cho lệnh của anh ta, bấm lại lần nữa là bỏ. Dấu lệnh hiện trên đầu sĩ quan: vàng là lệnh của bạn, nhạt là lệnh của anh ta. Trời sáng thì mọi lệnh hết hiệu lực.
 - Tập hợp: cả tiểu đội chạy về quanh sĩ quan. Khi bạn đang nhập vai sĩ quan thì họ đi theo bạn.
-- Giữ vị trí: không ai bỏ chạy hay đổi chỗ, sở chỉ huy cũng không điều họ đi nơi khác. Riêng tiếng gào làm lính bỏ chạy thì vẫn có tác dụng.
+- Giữ vị trí: không ai bỏ chạy hay đổi chỗ, sở chỉ huy cũng không điều họ đi nơi khác.
 - Rút lui và tiến lên: cả đội dời một chặng khoảng 20 mét rồi ở lại đó. Bấm nữa thì đi thêm một chặng. Không lùi vào trong sở chỉ huy, không tiến xuống biển.
 - Bắn tập trung: ai thấy được con bạn chọn thì bắn con đó, nó chết thì sĩ quan chỉ con tiếp theo. Ở góc nhìn trên xuống, chọn sĩ quan rồi bấm chuột phải hoặc chạm vào con quái.
 - Chờ tới gần: không ai bắn cho tới khi quái còn cách 34 mét, rồi cả đội bắn cùng lúc, 5 giây đầu chính xác hơn 30%.

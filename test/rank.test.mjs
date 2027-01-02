@@ -5,11 +5,11 @@ import { CARRY, COOL, NIGHT, SKILL, STEPS, TOP, ahead, earn, grade, points, rank
 const map = buildMap(1944), make = (o = {}) => new Sim({ plain: true, map, ...o }), kill = (s, m, k, n = 1) => { for (let i = 0; i < n; i++) s.kill(spawnMonster(s, k, 60, 0), m); }, twice = (s) => JSON.parse(JSON.stringify(s.save()));
 
 test('a hundred small ones make the first step, and every further one takes more than the one before', () => {
-  const s = make(), m = s.soldiers[0]; kill(s, m, 'drowned', 99); assert.equal(m.rank, 0); assert.deepEqual(ahead(s, m), [99, 100]); s.events.length = 0; kill(s, m, 'crawler'); assert.equal(m.rank, 1); assert.equal(s.events.filter((e) => e.t === 'promoted').length, 1); assert.equal(m.kills, 100); assert.deepEqual(s.stats.rose, { [m.name]: 1 });
+  const s = make(), m = s.soldiers[0]; kill(s, m, 'drowned', 99); assert.equal(m.rank, 0); assert.deepEqual(ahead(s, m), [99, 100]); s.events.length = 0; kill(s, m, 'runner'); assert.equal(m.rank, 1); assert.equal(s.events.filter((e) => e.t === 'promoted').length, 1); assert.equal(m.kills, 100); assert.deepEqual(s.stats.rose, { [m.name]: 1 });
   for (let i = 2; i <= TOP; i++) assert.ok(STEPS[i] - STEPS[i - 1] > STEPS[i - 1] - STEPS[i - 2]); earn(s, m, 5000); assert.equal(m.rank, TOP); assert.equal(ahead(s, m), null);
 });
 test('the bigger the creature, the more it counts for, and the greatest make a whole step', () => {
-  for (const k of ['drowned', 'runner', 'crawler', 'hound']) assert.equal(worth(MONSTERS[k]), 1, k); assert.equal(worth(MONSTERS.brute), 10); assert.equal(worth(MONSTERS.leviathan), STEPS[1]); const s = make(), m = s.soldiers[0]; kill(s, m, 'brute', 10); assert.equal(m.rank, 1); const q = s.soldiers[1]; s.kill(spawnMonster(s, 'leviathan', 60, 0), q); assert.equal(q.rank, 1);
+  for (const k of ['drowned', 'runner', 'hound']) assert.equal(worth(MONSTERS[k]), 1, k); assert.equal(worth(MONSTERS.brute), 10); assert.equal(worth(MONSTERS.leviathan), STEPS[1]); const s = make(), m = s.soldiers[0]; kill(s, m, 'brute', 10); assert.equal(m.rank, 1); const q = s.soldiers[1]; s.kill(spawnMonster(s, 'leviathan', 60, 0), q); assert.equal(q.rank, 1);
 });
 test('nights lived through count, and so do men carried in', () => {
   const s = make(), m = s.soldiers[0]; m.xp = STEPS[1] - NIGHT; grade(s, m); assert.equal(m.rank, 0); s._win(); assert.equal(m.rank, 1, 'on the morning after'); assert.ok(s.stats.rose[m.name]); const p = points(s, m); s.nextNight(); assert.equal(points(s, m), p, 'once, not twice'); assert.equal(s.stats.rose, undefined, 'the next night has promotions of its own'); assert.ok(CARRY > 0 && CARRY < NIGHT);
