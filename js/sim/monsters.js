@@ -76,9 +76,9 @@ const reachOf = (m, t) => m.def.reach + (m.tk === 's' ? Math.max(0, Math.min(...
 const gap = (m, t) => { if (m.tk !== 's' || !t.def.box) return Math.hypot(t.x - m.x, t.z - m.z) - (m.tk === 'v' ? 1.8 : 0.3) - m.r * 0.6; const c = Math.cos(t.yaw), s = Math.sin(t.yaw), dx = m.x - t.x, dz = m.z - t.z, a = Math.max(0, Math.abs(dx * c - dz * s) - t.def.box[0]), b = Math.max(0, Math.abs(dx * s + dz * c) - t.def.box[1]); return Math.hypot(a, b) - m.r * 0.8; };
 
 /** Which way it faces: where it means to go, and where a cliff, a wall or the crowd takes it elsewhere, the way it really goes. Otherwise it would slide along sideways like a crab. */
-function heading(m, ux, uz, vx, vz, dt) {
+export function heading(m, ux, uz, vx, vz, dt) {
   const k = Math.min(1, dt * 5), want = Math.atan2(ux, uz); m.gx = (m.gx ?? vx) + (vx - (m.gx ?? vx)) * k; m.gz = (m.gz ?? vz) + (vz - (m.gz ?? vz)) * k; if (m.air || m.land || Math.hypot(m.gx, m.gz) < 0.3) return want; // held fast, it faces what holds it
-  const off = angDiff(want, Math.atan2(m.gx, m.gz)); return want + off * smooth(0.25, 0.7, Math.abs(off));
+  const off = angDiff(want, Math.atan2(m.gx, m.gz)); return want + off * smooth(0.25, 0.7, Math.abs(off)) * smooth(0.35, 0.7, Math.hypot(m.gx, m.gz) / Math.max(m.speed, 1)); // jostled on the spot it does not turn to where every push sends it
 }
 
 function stepOne(sim, m, dt) {

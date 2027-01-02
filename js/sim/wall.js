@@ -9,6 +9,8 @@ import { cellOf } from './nav.js';
 
 /** Metres: half as thick as it is, its top above the ground it was built on, and half the length of one piece. */
 export const WALL = { hw: 0.46, top: 1.22, half: 2.15 };
+/** How long one that is past it keeps to the land side before it believes that there is no way on but back over it, in seconds. */
+const PENT = 8;
 /** From how far a creature takes notice of it. */
 const NOTICE = 7;
 /** How a creature gets over it. tread: it is so big that it walks over it without noticing. */
@@ -95,10 +97,11 @@ export function meet(sim, m, D, sp, reach, dt) {
   const w = pieceAt(sim.map, m.x, m.z); if (!w) return 1; const a = across(w, m.x, m.z), side = a < 0 ? -1 : 1, d = Math.abs(a), into = -(D[0] * w.c - D[1] * w.s) * side, k = wayOver(m.def); if (d > NOTICE) return 1;
   if (k === 'tread') return d < m.r + 0.4 ? 0.75 : 1; if (into < 0.2 || sp < 0.2) return 1;
   const T = m.target; if (T && Math.hypot(T.x - m.x, T.z - m.z) < 14 && across(w, T.x, T.z) * side > 0 && pieceAt(sim.map, T.x, T.z)) return 1; // what it is after stands on this side, close to the wall: over there it would only have to come back
+  if (side < 0 && !(T && across(w, T.x, T.z) > 0) && (m.pent || 0) < PENT) { if (d < m.r + 1) { m.pent = (m.pent || 0) + dt; const x = D[0] - w.c * into, z = D[1] + w.s * into, l = Math.hypot(x, z); if (l > 0.15) { D[0] = x / l; D[1] = z / l; } } return 1; } // it has the wall behind it and nothing to look for out there: where its way runs along the wall it keeps to this side
   if (!(d < 1.6 && k === 'leap')) { const g = round(sim, m, w, a, (k === 'step' ? 9 : k === 'leap' ? 3 : 4.5 + 4.5 * m.shade) * (m.queue > 1.2 ? 1.8 : 1)); if (g) { m.gate = g; m.queue = 0; return 1; } }
   const from = FROM[k](m.def); if (d > from + 0.12 || reach) { if (d > from + 1) m.queue = 0; return 1; }
   const b = along(w, m.x, m.z), z = m.z; for (const o of sim.vaults) if (o.vault && (o.vault.p < 0.72 || o.vault.side !== side) && Math.abs(o.z - z) < (o.r + m.r) * 0.95 + 0.1 && Math.abs(o.x - m.x) < 6) { m.queue = (m.queue || 0) + dt; return 0.25; } // somebody is climbing here: it waits for its turn
-  m.vault = { w, side, b, k, T: TIME[k](m.def.speed * m.pace), p: 0, q: 0, off: d - from }; m.queue = 0; m.trail = null; m.slip = m.jam = 0; sim.vaults.push(m); return -1;
+  m.vault = { w, side, b, k, T: TIME[k](m.def.speed * m.pace), p: 0, q: 0, off: d - from }; m.queue = m.pent = 0; m.trail = null; m.slip = m.jam = 0; sim.vaults.push(m); return -1;
 }
 
 /** One moment on the wall. Nothing else moves it meanwhile. */

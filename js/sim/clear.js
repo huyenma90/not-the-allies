@@ -35,7 +35,8 @@ export function skirt(sim, m, x, z) {
 
 /** He is getting out of the way of a vehicle. True for as long as it takes; then he goes on with what he was doing. */
 export function giveWay(sim, m, dt) {
-  const g = m.give, dx = g.x - m.x, dz = g.z - m.z, d = Math.hypot(dx, dz); if ((g.t -= dt) <= 0 || d < 0.15) { m.give = null; m.thinkT = Math.max(m.thinkT, 0.35); m.speed = 0; return false; }
+  const g = m.give, dx = g.x - m.x, dz = g.z - m.z, d = Math.hypot(dx, dz); if (g.px != null) g.held = Math.hypot(m.x - g.px, m.z - g.pz) < m.speed * dt * 0.3 ? (g.held || 0) + dt : 0; g.px = m.x; g.pz = m.z; if (g.held > 0.25) m.balk = { x: g.x, z: g.z, t: sim.t + 4 }; /* something he cannot get over: not that way then, rather than run against it */
+  if ((g.t -= dt) <= 0 || d < 0.15 || g.held > 0.25) { m.give = null; m.thinkT = Math.max(m.thinkT, 0.35); m.speed = 0; return false; }
   m.speed += (m.u.speed - m.speed) * Math.min(1, dt * 9); const k = Math.min(1, (m.speed * dt) / d); m.x += dx * k; m.z += dz * k; m.yaw = turnTo(m.yaw, Math.atan2(dx, dz), dt * 10); m.y = sim.map.height(m.x, m.z); m.moving = true; m.at = false; m.anim = m.speed > 2.4 ? 'run' : 'walk'; m.phase += m.speed * dt; return true;
 }
 
@@ -45,7 +46,7 @@ export function shoo(sim, v, dt) {
   sim.sb.each(v.x, v.z, far + 1, (o) => {
     if (!afoot(o) || Math.abs(o.y - v.y) > 2.4) return; const [a, b] = on(o.x, o.z), lead = b - l; if (lead < -0.4 || b > far || Math.abs(a) > w + PAD + 0.25) return;
     if (Math.abs(a) < w + PAD) { k = Math.min(k, lead < 0.9 ? 0 : lead < 2.4 ? 0.3 : 0.65); if (lead < 0.9) wait = true; } if (o.hero || o.nurse || o.give || (o.k === 'medic' && o.crew && !LIGHT.has(o.crew.st))) return;
-    let best = null, bd = 1e9; for (const s of [1, -1]) { const p = at(s * (w + 0.95), b + 0.3), d = Math.abs(s * (w + 0.95) - a) + (firm(sim, ...p) ? 0 : 20); if (d < bd) { bd = d; best = p; } } if (bd > 15) best = at(a * 0.6, b + 4.5); /* walls on both sides: he goes on ahead of it */ o.give = { x: best[0], z: best[1], t: 2.2 };
+    const shut = (p) => !sim.nav.feet.clear(o.x, o.z, ...p) || (o.balk && sim.t < o.balk.t && gap(p, [o.balk.x, o.balk.z]) < 2); let best = null, bd = 1e9; for (const s of [1, -1]) { const p = at(s * (w + 0.95), b + 0.3), d = Math.abs(s * (w + 0.95) - a) + (firm(sim, ...p) ? 0 : 20) + (shut(p) ? 40 : 0); if (d < bd) { bd = d; best = p; } } if (bd > 15) best = at(a * 0.6, b + 4.5); /* walls on both sides: he goes on ahead of it */ if (bd > 15 && shut(best)) return; /* nor there: he stays where he is, and the driver waits */ o.give = { x: best[0], z: best[1], t: 2.2 };
   });
   v.steer = 0; for (const L of [sim.wounded, sim.bodies]) for (const c of L) { if (c.bed || c.litter?.on || Math.abs(c.x - v.x) + Math.abs(c.z - v.z) > 14) continue; const [a, b] = on(c.x, c.z); if (b < 0 || b > l + 5 || Math.abs(a) > w + 0.5) continue; v.steer = a > 0 ? -0.6 : 0.6; k = Math.min(k, 0.5); } // one of ours lies there: round him
   v.waitT = wait ? (v.waitT || 0) + dt : Math.max(0, (v.waitT || 0) - dt * 2); return wait && v.waitT > PATIENCE ? 0.25 : k;
