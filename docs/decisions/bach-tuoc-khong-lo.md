@@ -1,5 +1,5 @@
 # Bạch tuộc khổng lồ, con lao vào chỗ đông người
-- Xuất hiện từ đêm 19 (ba con), đêm 20 có năm con (xem mục cuối). Theo ý Chip nó không trâu (6.500 máu, trong khi Leviathan có 42.000) nhưng trườn rất nhanh: 7,6 m mỗi giây, nhanh nhất trong những con to, băng hết bãi cát trong khoảng 24 giây.
+- Xuất hiện từ đêm 18 (ba con), đêm 20 có năm con (xem mục cuối). Theo ý Chip nó không trâu (6.500 máu, trong khi Leviathan có 42.000) nhưng trườn rất nhanh: 7,6 m mỗi giây, nhanh nhất trong những con to, băng hết bãi cát trong khoảng 24 giây.
 - Cứ 2,5 giây nó tìm lại chỗ có nhiều lính đứng gần nhau nhất (vòng 11 m) và lao tới đó. Nó chỉ đổi hướng khi chỗ mới đông hơn hẳn (gấp 1,35 lần), để không chạy qua chạy lại. Không còn đám đông nào thì nó tìm xe.
 - Mười xúc tu, mỗi cái vươn dài được 20 m (bản đầu là 14 m). Trước khi đánh, xúc tu giơ cao và các vòng trên đó sáng xanh một giây. Đó là lúc để bắn. Khi đứng, nhiều nhất tám cái rời đất cùng lúc; khi đang trườn thì sáu cái, bốn cái còn lại giữ thân. Mỗi cái tự tìm mục tiêu, xem mục "Đánh mọi thứ trong tầm".
 - Trúng lính thì xúc tu quấn hơn hai vòng quanh người, nhấc lên cao cho cả trận địa nhìn thấy, rồi đưa vào miệng sau 3,6 giây. Người bị ăn là mất hẳn, không cứu được. Ai kịp chạy khỏi chỗ bị nhắm 1,7 m thì thoát.

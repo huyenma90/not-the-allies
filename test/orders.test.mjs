@@ -11,7 +11,7 @@ import { toward } from '../js/sim/speak.js';
 
 const quiet = (seed = 3) => { const sim = new Sim({ seed, plain: true }); sim.waves = []; sim.phase = 'night'; sim.phaseT = sim.len = 1e4; sim.soldiers.length = 0; sim.lightAt = () => 1; return sim; };
 const run = (sim, s, each) => { for (let i = 0; i < s / DT; i++) { sim.step(DT); if (each?.(sim)) return i * DT; sim.events.length = 0; } return s; };
-const beast = (sim, k, x, z, still = true) => { const m = spawnMonster(sim, k, x, z); m.rise = -1; m.out = true; if (still) m.def = { ...m.def, speed: 0, howl: null }; return m; };
+const beast = (sim, k, x, z, still = true) => { const m = spawnMonster(sim, k, x, z); m.rise = -1; m.out = true; if (still) m.def = { ...m.def, speed: 0 }; return m; };
 /** An officer with n men who have found their places. There are no guns to serve, which would draw them away. */
 const squad = (n = 6, x = -88, z = 0) => { const sim = quiet(); sim.structs = sim.structs.filter((s) => !s.def.gun && !s.def.roof); sim._restruct(); const o = sim._soldier('officer', x - 12, z), L = Array.from({ length: n }, (_, i) => sim._soldier('rifle', x, z - n * 0.8 + i * 1.6)); o.smoke = o.bang = 0; run(sim, 0.2); o.squad.ready = true; o.squad.line = { x, z }; run(sim, 20); assert.ok(o.squad.men.length >= n - 1, `${o.squad.men.length} men`); return { sim, o, S: o.squad, L }; };
 const middle = (S) => S.men.reduce((a, m) => a + m.x, 0) / S.men.length;
@@ -47,7 +47,7 @@ test('focus: all of them at the one the player has picked, even a small one, and
 });
 
 test('free: everybody picks his own, even with a large one there', () => {
-  const { sim, o, S } = squad(6, -66); const big = beast(sim, 'howler', S.x + 34, S.z + 8); big.hp = 1e5; for (let i = 0; i < 9; i++) { const q = beast(sim, 'drowned', S.x + 26, S.z - 12 + i * 3); q.hp = q.max = 1e5; } run(sim, 4); assert.equal(now(S, sim.t).fire, 'focus', 'by himself he points at the large one'); tell(sim, [o], 'free'); run(sim, 3); assert.equal(S.mark, null); assert.ok(new Set(S.men.map((m) => m.target)).size >= 4, 'many targets');
+  const { sim, o, S } = squad(6, -66); const big = beast(sim, 'butcher', S.x + 34, S.z + 8); big.hp = 1e5; for (let i = 0; i < 9; i++) { const q = beast(sim, 'drowned', S.x + 26, S.z - 12 + i * 3); q.hp = q.max = 1e5; } run(sim, 4); assert.equal(now(S, sim.t).fire, 'focus', 'by himself he points at the large one'); tell(sim, [o], 'free'); run(sim, 3); assert.equal(S.mark, null); assert.ok(new Set(S.men.map((m) => m.target)).size >= 4, 'many targets');
 });
 
 test('wait: not a shot until they are close, then all at once and with care', () => {

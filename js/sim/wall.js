@@ -12,7 +12,7 @@ export const WALL = { hw: 0.46, top: 1.22, half: 2.15 };
 /** From how far a creature takes notice of it. */
 const NOTICE = 7;
 /** How a creature gets over it. tread: it is so big that it walks over it without noticing. */
-export const wayOver = (d) => (d.boss || d.shell ? 'tread' : d.leap ? 'leap' : d.low || d.arc ? 'crawl' : d.h > 2.6 ? 'step' : 'climb');
+export const wayOver = (d) => (d.boss || d.shell ? 'tread' : d.leap ? 'leap' : d.arc ? 'crawl' : d.h > 2.6 ? 'step' : 'climb');
 /** How far in front of the middle of the wall it begins. */
 const FROM = { climb: (d) => WALL.hw + Math.max(0.42, d.r * 0.9), crawl: () => 1.3, step: (d) => WALL.hw + d.r * 0.9, leap: () => 2.3 };
 /** Share of the time, metres beyond the middle of the wall, and how high it is off the ground. For those who step over it the second number is in parts of where they began. */
@@ -102,7 +102,7 @@ export function meet(sim, m, D, sp, reach, dt) {
 
 /** One moment on the wall. Nothing else moves it meanwhile. */
 export function vault(sim, m, dt) {
-  const V = m.vault, w = V.w; V.q = V.p; m.anim = 'climb'; m.speed = 0; if (m.numb > 0) { m.numb -= dt; return; } if (m.rage > 0) m.rage -= dt; V.p = Math.min(1, V.p + ((m.stun > 0 ? 0.5 : 1) * (m.rage > 0 ? 1.3 : 1) * dt) / V.T);
+  const V = m.vault, w = V.w; V.q = V.p; m.anim = 'climb'; m.speed = 0; if (m.numb > 0) { m.numb -= dt; return; } V.p = Math.min(1, V.p + ((m.stun > 0 ? 0.5 : 1) * dt) / V.T);
   const p = V.p, [u, h] = over(m.def, V.k, p), a = -V.side * (u - V.off * (1 - smooth(0, 0.25, p))), on = held(p), S = m.scale; m.x = w.x + a * w.c + V.b * w.s; m.z = w.z - a * w.s + V.b * w.c; const g = sim.map.height(m.x, m.z); // a shell may have dug a hole at its foot; the larger and the smaller ones put their hands on the same edge
   m.y = V.k === 'leap' ? g + h : lerp(g, w.top - WALL.top, on) + S * h + (1 - S) * WALL.top * on; m.yaw = turnTo(m.yaw, Math.atan2(-V.side * w.c, V.side * w.s), dt * 9); m.gx = m.gz = undefined;
   if (p >= 1) { m.vault = null; m.y = g; m.anim = 'move'; m.speed = m.def.speed * (V.k === 'leap' ? 1 : 0.4); m.thinkT = 0; }

@@ -2,8 +2,8 @@
 - Trước đây bức tường bê tông dọc bãi biển chỉ là hình vẽ đối với quái. Trong đêm thứ 6 có 250 lượt quái đi xuyên qua nó. Giờ tường là vật cứng với mọi loài đi bộ.
 - Con nào gặp tường sẽ tìm đầu tường gần nhất. Nếu lối đi cách nó không quá 4,5 đến 9 mét thì nó đi vòng, xa hơn thì nó trèo. Mỗi con có ngưỡng riêng, nên một bầy tự tách ra làm hai chứ không cùng dồn về một phía. Phải chờ lâu vì có con khác đang trèo ngay trước mặt thì nó chịu đi vòng xa hơn.
 - Cách vượt tường tùy theo loài:
-  - Kẻ chết đuối, Kẻ săn, Bóng đêm, Kẻ xé xác, Kẻ gào thét, Áo trắng và Kẻ trương phình chống hai tay lên mép tường, đu một chân lên, cúi người qua rồi nhảy xuống.
-  - Kẻ bò dựng người bám mặt tường rồi trườn qua.
+  - Kẻ chết đuối, Kẻ săn, Bóng đêm, Kẻ xé xác, Áo trắng và Kẻ trương phình chống hai tay lên mép tường, đu một chân lên, cúi người qua rồi nhảy xuống.
+  - Lươn điện dựng người bám mặt tường rồi trườn qua.
   - Chó biển nhảy qua một cú, không chậm lại bao nhiêu. Chỉ khi đầu tường cách dưới 3 mét nó mới chạy vòng.
   - Khổng lồ, Kẻ phá công sự và Quái ngư bước một chân lên mặt tường rồi bước xuống.
   - Leviathan, Nhện mẹ, Ốc mượn hồn, bạch tuộc và trùng cát quá to nên chỉ chậm lại một chút. Chân nào đặt đúng chỗ có tường thì được nhấc lên mặt tường. Thân trùng cát và vòi bạch tuộc vắt qua tường.

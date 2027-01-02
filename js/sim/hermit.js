@@ -19,7 +19,7 @@ export function covers(sim, q, x, z) { const h = q.lee; return !!h && !h.dead &&
 
 /** Where number i walks, behind the tank. */
 const slot = (h, i) => { const n = TRAIN.row, a = TRAIN.aside + ((i % n) - (n - 1) / 2) * TRAIN.gap, b = -TRAIN.back - Math.floor(i / n) * TRAIN.gap, s = Math.sin(h.yaw), c = Math.cos(h.yaw); return [h.x + a * c + b * s, h.z - a * s + b * c]; };
-const small = (d) => d.r < 0.6 && d.speed < 3.3 && !d.fly && !d.needle && !d.howl && !d.burst;
+const small = (d) => d.r < 0.6 && d.speed < 3.3 && !d.fly && !d.needle && !d.burst;
 /** Small ones without a prey of their own fall in behind the nearest. */
 export function fallIn(sim, m) {
   if (m.lee && (m.lee.dead || m.target)) leave(m); if (m.lee || m.target || !small(m.def) || !m.out || sim.t < (m.leeT || 0)) return;

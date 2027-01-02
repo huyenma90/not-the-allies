@@ -32,7 +32,7 @@ test('he watches through his glasses and does not fire at what is far away, but 
 });
 
 test('all of them fire at the beast he points out', () => {
-  const sim = quiet(), o = sim._soldier('officer', -82, 0), L = men(sim, 6, -66, -4); L.forEach(hold); hold(o); run(sim, 0.2); o.squad.ready = true; const big = beast(sim, 'howler', -30, 14); big.def = { ...big.def, speed: 0, howl: null }; for (let i = 0; i < 8; i++) { const q = beast(sim, 'drowned', -30, -14 + i * 3); q.def = { ...q.def, speed: 0 }; q.hp = 1e5; } big.hp = 1e5; run(sim, 5);
+  const sim = quiet(), o = sim._soldier('officer', -82, 0), L = men(sim, 6, -66, -4); L.forEach(hold); hold(o); run(sim, 0.2); o.squad.ready = true; const big = beast(sim, 'coat', -30, 14); big.def = { ...big.def, speed: 0 }; for (let i = 0; i < 8; i++) { const q = beast(sim, 'drowned', -30, -14 + i * 3); q.def = { ...q.def, speed: 0 }; q.hp = 1e5; } big.hp = 1e5; run(sim, 5);
   assert.equal(o.squad.mark, big); const on = L.filter((m) => m.target === big).length; assert.ok(on >= 5, `${on} of 6`);
 });
 

@@ -46,7 +46,7 @@ test('whoever an explosion kills is marked with where it was and how near', () =
 });
 
 test('every small creature knows where it comes apart', () => {
-  for (const k of ['drowned', 'runner', 'crawler', 'stalker', 'ripper', 'hound', 'howler', 'mantis']) for (const look of MONSTERS[k].look) {
+  for (const k of ['drowned', 'runner', 'stalker', 'ripper', 'hound', 'mantis']) for (const look of MONSTERS[k].look) {
     const f = new URL(`../assets/models/${look}.bin`, import.meta.url), b = readFileSync(f), meta = JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0)).toString()), P = PARTS[look]; assert.ok(P, look); assert.equal(P.of.length, meta.bones, `${look}: one letter for every bone`); assert.equal(P.up.length, P.joints.length); for (const [bone] of P.joints) assert.ok(bone < meta.bones); for (const c of P.of) assert.ok(parseInt(c, 36) < P.up.length); for (let i = 1; i < P.up.length; i++) { assert.ok(P.of.includes(i.toString(36)), `${look} piece ${i}`); assert.ok(P.up[P.up[i]] === 0, 'at most two joints from the hips'); }
   }
 });

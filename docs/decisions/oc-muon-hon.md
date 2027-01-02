@@ -1,5 +1,5 @@
 # Ốc mượn hồn, con cua vác bồn thép
-- Ốc mượn hồn xuất hiện từ đêm 18. Nó to bằng ngôi nhà, chui trong một bồn thép của xưởng nuôi và vác nó ngang trước mặt như tấm khiên.
+- Ốc mượn hồn xuất hiện từ đêm 17. Nó to bằng ngôi nhà, chui trong một bồn thép của xưởng nuôi và vác nó ngang trước mặt như tấm khiên.
 - Đạn súng trường và súng máy bắn từ phía trước gần như vô hại (còn 6%), đạn pháo bắn thẳng còn 35%. Pháo 88 và xe Tiger xuyên được. Bắn vào sườn hoặc lưng thì đau hơn bình thường 25%. Súng cối, lựu đạn và máy bay rơi từ trên xuống nên tấm thép không che được.
 - Nó xoay người chậm, khoảng 3 đến 4 giây mới quay được nửa vòng. Vì vậy hai ổ súng đặt chéo nhau là cách đánh đúng, và người chơi nhìn thấy ngay vì sao.
 - Lính tự hiểu điều này: họ ít bắn vào tấm thép, ưu tiên bắn khi thấy sườn nó.

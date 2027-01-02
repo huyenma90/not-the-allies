@@ -86,7 +86,7 @@ export function planStand(sim, { ring = 22, many = 13 } = {}) {
 
 /** What the film opens on: the last wave wading ashore, and the men who are left lined up behind the sea wall. */
 export function lastStand(sim, { many = 430 } = {}) {
-  const R = rng(20), T = [['drowned', 0.4], ['runner', 0.26], ['crawler', 0.12], ['stalker', 0.08], ['hound', 0.05], ['ripper', 0.045], ['bloater', 0.02], ['brute', 0.025]]; /* whatever is fighting at this moment stays where it is, the film only fills up the sea behind it */
+  const R = rng(20), T = [['drowned', 0.4], ['runner', 0.38], ['stalker', 0.08], ['hound', 0.05], ['ripper', 0.045], ['bloater', 0.02], ['brute', 0.025]]; /* whatever is fighting at this moment stays where it is, the film only fills up the sea behind it */
   for (let i = sim.monsters.filter((m) => !m.dead).length; i < many; i++) { let u = R(), k = 'drowned'; for (const [n, p] of T) { if ((u -= p) < 0) { k = n; break; } } const z = R.range(-125, 125), m = spawnMonster(sim, k, coast(z) + 62 + 92 * Math.sqrt(R()), z); m.lane = 3; m.rise = -1; m.out = true; }
   sim.corpses = sim.corpses.filter((c) => Math.abs(c.x - coast(c.z) + 7) > 4 || Math.abs(c.z) > 34); // nobody kneels in a dead creature
   if (!sim.monsters.some((m) => m.def.boss && !m.dead)) { const boss = spawnMonster(sim, 'leviathan', coast(-34) + 118, -34); boss.rise = -1; boss.out = true; }

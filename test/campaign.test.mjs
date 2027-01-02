@@ -30,8 +30,19 @@ test('a hound leaps over sandbags to get at a man', () => {
   const sim = quiet(); for (const z of [-5, 0, 5]) sim._put('bags', -36, z, HQ_YAW, 1); sim._restruct(); const m = sim._soldier('rifle', -42, 0); m.hp = m.max = 1e5; m.arm.mag = m.arm.mags = 0; m.order = { x: -42, z: 0, cx: -42, cz: 0 }; beast(sim, 'hound', -22, 0).hp = 1e6; let high = 0; run(sim, 12, () => { for (const q of sim.monsters) high = Math.max(high, q.hopY || 0); }); assert.ok(high > 0.8, 'off the ground'); assert.ok(m.hp < m.max, 'and catches him as he runs');
 });
 
-test('a howler freezes the men near it and puts the lamps out, unless the power station is safe', () => {
-  for (const safe of [0, 1]) { const sim = quiet(); sim.tech.power = safe; const s = sim._put('searchlight', -50, 0, HQ_YAW, 1); sim._restruct(); const m = sim._soldier('rifle', -44, 4); m.arm.mag = m.arm.mags = 0; m.hp = m.max = 1e5; const q = beast(sim, 'howler', -34, 2); q.hp = q.max = 1e6; q.howlT = 0; let daze = 0, out = 0, fear = 0; run(sim, 6, () => { daze = Math.max(daze, m.daze || 0); fear = Math.max(fear, m.fear); out = Math.max(out, s.out || 0); }); assert.ok(daze > 0.5 && fear > 0.2, 'he covers his ears'); assert.equal(out > 0, !safe); }
+test('the crawler and the howler are gone from the sea, and nothing is left of them in the game', () => {
+  for (const k of ['crawler', 'howler']) { assert.ok(!MONSTERS[k], k); for (const f of [`models/${k}.bin`, `models/${k}.webp`, `icons/k-${k}.webp`]) assert.ok(!existsSync(new URL(`../assets/${f}`, import.meta.url)), f); }
+  for (let n = 0; n < 40; n++) for (const [k] of nightPlan(n).w) assert.ok(MONSTERS[k], `${k} on night ${n + 1}`); for (const [k] of [...STAND.w, ...STAND.over]) assert.ok(MONSTERS[k], k); for (const d of Object.values(MONSTERS)) assert.ok(!d.brood || MONSTERS[d.brood.k]);
+});
+
+test('every creature comes a night earlier than it used to, and from the seventh night on no night is without urchins', () => {
+  const first = {}; for (let n = 0; n < 30; n++) for (const k of nightPlan(n).new) first[k] ??= n + 1;
+  assert.deepEqual(first, { drowned: 1, bloater: 2, runner: 2, stalker: 3, hound: 4, brute: 5, mantis: 6, urchin: 7, ripper: 8, leviathan: 9, ray: 10, worm: 11, butcher: 12, goonch: 13, coat: 13, matron: 14, hermit: 17, kraken: 18, eel: 20, jelly: 21, mound: 22 });
+  for (let n = 0; n < 40; n++) assert.equal(nightPlan(n).w.some((w) => w[0] === 'urchin'), n >= 6, `night ${n + 1}`);
+});
+
+test('the generators that keep the lamps alight under lightning are sold once the eel is known, not before', () => {
+  const sim = new Sim({ seed: 3 }); sim.merit = 9; for (const [n, why] of [[0, 'late'], [LAST - 1, 'late'], [LAST, ''], [LAST + 3, '']]) { sim.night = n; assert.equal(sim.canLearn('power'), why, `night ${n + 1}`); } assert.ok(NIGHTS[TECH.power.from].new.includes('eel'));
 });
 
 test('a butcher passes the men by and goes for the works', () => {
@@ -43,7 +54,7 @@ test('a flak tower takes what flies first, and brings it down', () => {
 });
 
 test('a sniper picks the dangerous one out of the crowd', () => {
-  const sim = quiet(); sim.tech.sniper = 1; const m = sim._soldier('sniper', -70, 0); for (let i = 0; i < 10; i++) beast(sim, 'drowned', -20, -9 + i * 2).hp = 1e6; const h = beast(sim, 'howler', -8, 3); h.howlT = 99; h.hp = 1e6; const seen = {}; run(sim, 6, () => { if (m.target) seen[m.target.k] = (seen[m.target.k] || 0) + 1; }); assert.ok((seen.howler || 0) > (seen.drowned || 0), JSON.stringify(seen));
+  const sim = quiet(); sim.tech.sniper = 1; const m = sim._soldier('sniper', -70, 0); for (let i = 0; i < 10; i++) beast(sim, 'drowned', -20, -9 + i * 2).hp = 1e6; const h = beast(sim, 'coat', -8, 3); h.hp = 1e6; const seen = {}; run(sim, 6, () => { if (m.target) seen[m.target.k] = (seen[m.target.k] || 0) + 1; }); assert.ok((seen.coat || 0) > (seen.drowned || 0), JSON.stringify(seen));
 });
 
 test('grenades fly into a crowd, and only so many of them', () => {

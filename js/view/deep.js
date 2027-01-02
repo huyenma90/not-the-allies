@@ -1,4 +1,4 @@
-// What the four creatures that come after the twentieth night do to the air around them: the spines of the urchin, the charge and the bolt of the eel,
+// What the last creatures to come out of the deep do to the air around them: the spines of the urchin, the charge and the bolt of the eel,
 // the light and the healing dust of the cloud jelly, and what flies about when the heap of the dead feeds. Their rules are in sim/urchin.js, eel.js, jelly.js and mound.js.
 import { SPR, BLOOD } from './fx.js';
 import { VEIL } from '../sim/jelly.js';
