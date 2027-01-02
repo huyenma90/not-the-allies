@@ -9,6 +9,8 @@
   - Leviathan, Nhện mẹ, Ốc mượn hồn, bạch tuộc và trùng cát quá to nên chỉ chậm lại một chút. Chân nào đặt đúng chỗ có tường thì được nhấc lên mặt tường. Thân trùng cát và vòi bạch tuộc vắt qua tường.
 - Trèo mất khoảng 1,3 đến 2,8 giây, con nhanh thì trèo nhanh. Lúc đó nó không đánh được và vẫn trúng đạn. Máy tự chơi hai chiến dịch trước và sau thay đổi: một chiến dịch trụ thêm được một đêm, chiến dịch kia thua ở cùng một đêm.
 - Con thấp hơn tường không đánh xuyên qua tường được nữa. Con cao hơn vẫn với tay qua tường đánh người nấp ngay phía sau.
+- Con nào đã ở cùng phía tường với người nó đuổi theo thì không nhảy qua tường nữa. Trước đó Cầu gai và chó biển đuổi người đứng sát chân tường có thể nhảy qua nhảy lại mãi: trong một đêm 7 chơi thử, một con Cầu gai nhảy hơn 30 lần trong một phút.
+- Con đang nhảy qua bao cát thì nhảy xong mới cắn. Trước đó nó đứng yên lơ lửng trên bao cát suốt lúc cắn.
 - Con chết khi đang trèo hoặc đứng sát tường sẽ trượt xuống nằm cạnh tường. Con bị hất văng cũng không rơi vào giữa khối bê tông.
 - Động tác trèo được tính ra từ bộ xương có sẵn của từng loài bằng `tools/bake/climb.mjs`, dùng chung đường đi với luật chơi trong `js/sim/wall.js`, nhờ vậy bàn tay luôn đặt đúng mép tường. Nướng lại mô hình nào thì chạy lại công cụ này cho mô hình đó, sau `plant.mjs`.
 - `test/wall.test.mjs` cho từng loài đi qua giữa đoạn tường dài, đi gần lối mở, và cho cả bầy 90 con tràn tới, rồi kiểm tra không con nào lọt vào trong bê tông.
